@@ -6,7 +6,7 @@
   <a href="https://github.com/Adishura-05/Octavia/releases/latest"><img src="https://img.shields.io/github/v/release/Adishura-05/Octavia?style=flat-square&label=release&color=7C8CFF&labelColor=1B1B1F" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-AAB6FF?style=flat-square&labelColor=1B1B1F&logo=android&logoColor=white" alt="Android 8.0 or newer">
   <img src="https://img.shields.io/badge/Material-You-C59BFF?style=flat-square&labelColor=1B1B1F&logo=materialdesign&logoColor=white" alt="Material You">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache License 2.0-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="MIT licence"></a>
 </p>
 
 <p align="center">
@@ -173,6 +173,7 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Release | Title | Date |
 |:--|:--|:--|
+| RC V | Tidal | 7 Dec 2016 |
 | RC IV | Trim | 7 Dec 2026 |
 | RC III | Pulse | 7 Dec 2026 |
 | RC II | Bastion | 7 Dec 2026 |
@@ -184,7 +185,7 @@ See the [Changelog](CHANGELOG.md) for what changed in each release.
 
 ## License
 
-Octavia is free and open source under the **MIT** licence (see [LICENSE](LICENSE)). It is not affiliated with or endorsed by GitHub.
+Octavia is free and open source under the **Apache License 2.0** licence (see [LICENSE](LICENSE)). It is not affiliated with or endorsed by GitHub.
 
 <p align="center">
   <sub>Built with Kotlin and Jetpack Compose · Powered by the GitHub API</sub><br>
