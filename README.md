@@ -42,7 +42,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 ## What It Can Do
 
 <p align="center">
-  <img src="assets/features.png" alt="Live contribution chart; Material You; upload files; pull to refresh; repos and files; stars; inbox; search; offline mode; light on your limit; endless lists; crash reports; encrypted token; themed icon" width="100%">
+  <img src="assets/features.png" alt="Live contribution chart; Material You; upload files; pull to refresh; releases; repos and files; stars; inbox; search; offline mode; light on your limit; crash reports; encrypted token; themed icon" width="100%">
 </p>
 
 <sub>The contribution chart plays only when you tap it. With "Remove animations" on, it appears instantly.</sub>
@@ -57,7 +57,8 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 | Stars | Everything you have starred |
 | Inbox | Notifications, Unread or All, mark all as read |
 | Search | Repositories and people |
-| Repository | README, file browser, upload files, pull to refresh, star or unstar, open on GitHub |
+| Repository | README, file browser, releases, upload files, pull to refresh, star or unstar, open on GitHub |
+| Release | Notes, attached files with SHA-256, attach files, edit, publish or delete |
 | File viewer | Code with line numbers, Markdown, images and SVG, copy |
 | Profile | Any user's profile, chart and repositories |
 
@@ -90,11 +91,23 @@ Before anything is sent you see the folder, branch and commit message, and a war
 </details>
 
 <details>
+<summary><b>Publishing a release</b></summary>
+
+1. Open a repository → **Releases** → **Draft release**.
+2. Enter the tag (for example `RC-VII`), title and notes, or tap **Import notes from .md file**. Tap **Save draft**.
+3. On the draft's page, open **Files** → **Attach files** and add your APK (up to 1 GB each).
+4. Tap **⋮ → Publish**. GitHub creates the tag and the release goes live.
+
+Each attached file shows its size, download count and SHA-256 checksum.
+
+</details>
+
+<details>
 <summary><b>What the token can do</b></summary>
 
 | Permission | Why |
 |:--|:--|
-| `repo` | Read your repositories, including private ones, upload files, and star or unstar |
+| `repo` | Read your repositories, including private ones, upload files, manage releases, and star or unstar |
 | `notifications` | Show your inbox and mark it as read |
 | `read:user` | Show your profile and contribution chart |
 
@@ -186,6 +199,7 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Release | Title | Date |
 |:--|:--|:--|
+| RC VII | Nautilus | 8 Dec 2026 |
 | RC VI | Kraken | 7 Dec 2026 |
 | RC V | Tidal | 7 Dec 2026 |
 | RC IV | Tetrix | 7 Dec 2026 |
