@@ -1,7 +1,9 @@
 <h1 align="center">Octavia Changelog</h1>
 
 <p align="center">
-  <a href="#rc-iv--trim">RC IV</a> ·
+  <a href="#rc-vi--kraken">RC VI</a> ·
+  <a href="#rc-v--tidal">RC V</a> ·
+  <a href="#rc-iv--tetrix">RC IV</a> ·
   <a href="#rc-iii--pulse">RC III</a> ·
   <a href="#rc-ii--bastion">RC II</a> ·
   <a href="#rc-i--genesis">RC I</a>
@@ -11,12 +13,44 @@
 
 | Release | Title | Date | Focus |
 |---|---|---|---|
-| RC IV | Trim | 7 Dec 2026 | Compact top bar, wallpaper-coloured icon |
+| RC VI | Kraken | 7 Dec 2026 | Upload files, terminal octopus icon |
+| RC V | Tidal | 7 Dec 2026 | Pull to refresh on repository pages |
+| RC IV | Tetrix | 7 Dec 2026 | Compact top bar, wallpaper-coloured icon |
 | RC III | Pulse | 7 Dec 2026 | Tap-to-replay contribution animation |
 | RC II | Bastion | 7 Dec 2026 | Crash reports, offline mode, paging, encrypted token |
 | RC I | Genesis | 7 Dec 2026 | Material You GitHub client |
 
-## RC IV · Trim
+## RC VI · Kraken
+
+*7 December 2026*
+
+**Added**
+- Upload files to your repositories in three ways: the **Upload** button in the Files tab, **Share → Octavia** from any app, and **drag and drop** in split screen.
+- A confirm sheet before anything is sent: folder, branch, editable commit message, and a warning when a file will be replaced.
+- Progress for each file, a clear message if one fails, and **Retry failed**.
+
+**Changed**
+- New icon: the octopus now has a terminal prompt `>_` for a face, slightly smaller with more space around it. Black on white in light mode, white on black in dark mode, instead of following the wallpaper. Themed icons still work on Android 13 and newer.
+- Splash screen matches: white in light mode, black in dark mode.
+- Files stream straight from your phone to GitHub, so large files (up to 25 MB) don't load into memory at once.
+- Upload controls only appear on repositories you can write to.
+
+## RC V · Tidal
+
+*7 December 2026*
+
+**Added**
+- Pull to refresh on repository pages, on the README, the Files list and the header, with a circular spinner.
+- One pull reloads the repository details, licence, README, files and star state together.
+
+**Changed**
+- The current page stays on screen while it reloads, instead of going blank.
+- Licences GitHub can't match to a standard one now show by name instead of being hidden.
+
+**Fixed**
+- A repository page kept showing old details, such as a changed licence, until the app was reopened.
+
+## RC IV · Tetrix
 
 *7 December 2026*
 
