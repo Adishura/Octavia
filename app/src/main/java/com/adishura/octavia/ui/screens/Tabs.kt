@@ -25,7 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -68,7 +68,7 @@ import com.adishura.octavia.ui.components.rememberLoad
 import com.adishura.octavia.ui.components.rememberPager
 import kotlinx.coroutines.launch
 
-/** Large collapsing top app bar + pull-to-refresh, shared by every tab. */
+/** Compact top bar that tucks away while scrolling down, plus pull-to-refresh. Shared by every tab. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TabScaffold(
@@ -77,13 +77,13 @@ private fun TabScaffold(
     actions: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(title) },
+            TopAppBar(
+                title = { Text(title, style = MaterialTheme.typography.titleLarge) },
                 actions = { actions() },
                 scrollBehavior = scroll,
             )

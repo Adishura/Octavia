@@ -2,6 +2,7 @@
     <color name="octavia_bg">#1E1F3D</color>
     <color name="octavia_fg">#BAC3FF</color>
     <color name="splash_bg">#FBF8FF</color>
+    <color name="splash_fg">#5B63D3</color>
 
     <style name="Theme.Octavia" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/splash_bg</item>

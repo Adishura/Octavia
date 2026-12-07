@@ -57,7 +57,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 | Stars | Everything you have starred |
 | Inbox | Notifications, Unread or All, mark all as read |
 | Search | Repositories and people |
-| Repository | README, file browser, pull to refresh, star or unstar, open on GitHub |
+| Repository | README, file browser, star or unstar, open on GitHub |
 | File viewer | Code with line numbers, Markdown, images and SVG, copy |
 | Profile | Any user's profile, chart and repositories |
 
@@ -173,8 +173,7 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Release | Title | Date |
 |:--|:--|:--|
-| RC V | Tidal | 7 Dec 2026 |
-| RC IV | Tetrix | 7 Dec 2026 |
+| RC IV | Trim | 7 Dec 2026 |
 | RC III | Pulse | 7 Dec 2026 |
 | RC II | Bastion | 7 Dec 2026 |
 | RC I | Genesis | 7 Dec 2026 |

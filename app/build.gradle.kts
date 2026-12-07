@@ -13,8 +13,8 @@ android {
         applicationId = "com.adishura.octavia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "RC III"
+        versionCode = 4
+        versionName = "RC IV"
     }
 
     signingConfigs {
