@@ -6,7 +6,7 @@
   <a href="https://github.com/Adishura-05/Octavia/releases/latest"><img src="https://img.shields.io/github/v/release/Adishura-05/Octavia?style=flat-square&label=release&color=7C8CFF&labelColor=1B1B1F" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-AAB6FF?style=flat-square&labelColor=1B1B1F&logo=android&logoColor=white" alt="Android 8.0 or newer">
   <img src="https://img.shields.io/badge/Material-You-C59BFF?style=flat-square&labelColor=1B1B1F&logo=materialdesign&logoColor=white" alt="Material You">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache License 2.0-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="Apache 2.0 licence"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 Octavia is a GitHub app for Android. You can see your profile and contribution chart, browse your repositories, read code and READMEs, keep up with notifications and search GitHub, all in a clean Material You design that takes its colours from your wallpaper.
 
-It was built from scratch in Kotlin with stability first: it keeps working offline, explains errors in plain words, and saves a report you can share if anything ever goes wrong. Its name and icon come from the octopus, whose tentacles end in git commits.
+It was built from scratch in Kotlin with stability first: it keeps working offline, explains errors in plain words, and saves a report you can share if anything ever goes wrong. Its name and icon come from the octopus: its face is a terminal prompt, and its tentacles end in git commits.
 
 ---
 
@@ -42,7 +42,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 ## What It Can Do
 
 <p align="center">
-  <img src="assets/features.png" alt="Live contribution chart; Material You; repos and files; stars; inbox; search; offline mode; light on your limit; endless lists; crash reports; encrypted token; themed icon" width="100%">
+  <img src="assets/features.png" alt="Live contribution chart; Material You; upload files; pull to refresh; repos and files; stars; inbox; search; offline mode; light on your limit; endless lists; crash reports; encrypted token; themed icon" width="100%">
 </p>
 
 <sub>The contribution chart plays only when you tap it. With "Remove animations" on, it appears instantly.</sub>
@@ -57,7 +57,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 | Stars | Everything you have starred |
 | Inbox | Notifications, Unread or All, mark all as read |
 | Search | Repositories and people |
-| Repository | README, file browser, star or unstar, open on GitHub |
+| Repository | README, file browser, upload files, pull to refresh, star or unstar, open on GitHub |
 | File viewer | Code with line numbers, Markdown, images and SVG, copy |
 | Profile | Any user's profile, chart and repositories |
 
@@ -72,16 +72,29 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 3. In Octavia, tap **Create a token on GitHub**. The right permissions are already ticked; scroll down and tap **Generate token**.
 4. Copy the token, paste it into Octavia and tap **Sign in**.
 
-**Works on:** Android 8 or newer. On Android 12 and newer the app, its icon and splash screen take their colours from your wallpaper. Themed icons need Android 13 and a launcher that supports them.
+**Works on:** Android 8 or newer. On Android 12 and newer the app takes its colours from your wallpaper. Themed icons need Android 13 and a launcher that supports them.
 
 **Updating:** each new release installs over the last one and keeps you signed in.
+
+<details>
+<summary><b>Uploading files</b></summary>
+
+| Way | How |
+|:--|:--|
+| Upload button | Open a repository, go to **Files**, open a folder and tap **Upload** |
+| Share | In any file manager or gallery, tap **Share → Octavia**, pick a repository and folder, tap **Upload here** |
+| Drag and drop | Put Octavia and your file manager in split screen and drag files onto the repository page |
+
+Before anything is sent you see the folder, branch and commit message, and a warning if a file will be replaced. Each file becomes its own commit. Files up to 25 MB.
+
+</details>
 
 <details>
 <summary><b>What the token can do</b></summary>
 
 | Permission | Why |
 |:--|:--|
-| `repo` | Read your repositories, including private ones, and star or unstar |
+| `repo` | Read your repositories, including private ones, upload files, and star or unstar |
 | `notifications` | Show your inbox and mark it as read |
 | `read:user` | Show your profile and contribution chart |
 
@@ -96,7 +109,7 @@ The token is encrypted on your phone with the Android Keystore and is only ever 
 |:--|:--|
 | Network | To talk to GitHub |
 
-That is the only one. No camera, storage, contacts or location.
+That is the only one. No camera, contacts or location. Octavia never reads your storage on its own: it only sees files you pick, share or drop on it.
 
 </details>
 
@@ -151,8 +164,8 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Contributor | Role |
 |:--|:--|
-| Aditya Sai Prasad, M.Sc Agri Entomology (ASRB NET) | Concept and Science |
 | Claude Opus 5.5 | Development and Design |
+| Aditya Sai Prasad, M.Sc Agri Entomology (ASRB NET) | Concept and Testing |
 
 <details>
 <summary><b>Other software and fonts</b></summary>
@@ -173,8 +186,9 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Release | Title | Date |
 |:--|:--|:--|
-| RC V | Tidal | 7 Dec 2016 |
-| RC IV | Trim | 7 Dec 2026 |
+| RC VI | Kraken | 7 Dec 2026 |
+| RC V | Tidal | 7 Dec 2026 |
+| RC IV | Tetrix | 7 Dec 2026 |
 | RC III | Pulse | 7 Dec 2026 |
 | RC II | Bastion | 7 Dec 2026 |
 | RC I | Genesis | 7 Dec 2026 |
@@ -185,7 +199,7 @@ See the [Changelog](CHANGELOG.md) for what changed in each release.
 
 ## License
 
-Octavia is free and open source under the **Apache License 2.0** licence (see [LICENSE](LICENSE)). It is not affiliated with or endorsed by GitHub.
+Octavia is free and open source under the **Apache License 2.0** (see [LICENSE](LICENSE)). It is not affiliated with or endorsed by GitHub.
 
 <p align="center">
   <sub>Built with Kotlin and Jetpack Compose · Powered by the GitHub API</sub><br>
