@@ -1,191 +1,110 @@
 <p align="center">
-  <img src="assets/banner/banner.png" alt="Octavia — Your GitHub, in Material You" width="100%">
+  <img src="assets/banner.png" alt="Octavia" width="100%">
 </p>
+
+<h1 align="center">Octavia</h1>
+
+<p align="center"><i>A Material You client for GitHub, built for Android</i></p>
+
+<p align="center"><b><a href="../../releases/latest">Download the latest APK</a></b></p>
 
 <p align="center">
-  <a href="https://github.com/Adishura-05/Octavia/releases/latest"><img src="https://img.shields.io/github/v/release/Adishura-05/Octavia?style=flat-square&label=release&color=7C8CFF&labelColor=1B1B1F" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B-AAB6FF?style=flat-square&labelColor=1B1B1F&logo=android&logoColor=white" alt="Android 8.0 or newer">
-  <img src="https://img.shields.io/badge/Material-You-C59BFF?style=flat-square&labelColor=1B1B1F&logo=materialdesign&logoColor=white" alt="Material You">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="MIT licence"></a>
+  <a href="#about">About</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting Started</a> ·
+  <a href="#technology">Technology</a> ·
+  <a href="#credits">Credits</a> ·
+  <a href="#releases">Releases</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="#license">License</a>
 </p>
-
-<p align="center">
-  <a href="https://github.com/Adishura-05/Octavia/releases/latest"><b>Download</b></a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#what-it-can-do">Features</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#credits">Credits</a>
-</p>
-
-<p align="center"><sub><em>Project dedicated to Lord Vishnu</em></sub></p>
-
----
 
 ## About
 
-Octavia is a GitHub app for Android. You can see your profile and contribution chart, browse your repositories, read code and READMEs, keep up with notifications and search GitHub, all in a clean Material You design that takes its colours from your wallpaper.
+Octavia is a lightweight GitHub client built from scratch in Kotlin and Jetpack Compose, following Material Design 3. Its colours come from your wallpaper on Android 12 and above, and its launcher icon (an octopus whose tentacles form a git branch) supports themed icons on Android 13 and above.
 
-It was built from scratch in Kotlin with stability first: it keeps working offline, explains errors in plain words, and saves a report you can share if anything ever goes wrong. Its name and icon come from the octopus, whose tentacles end in git commits.
+It covers the everyday parts of GitHub: your profile and contribution chart, your repositories and stars, browsing files and READMEs, notifications, and search.
 
----
+## Features
 
-## How It Works
+| Screen | What You See | What You Can Do |
+|---|---|---|
+| Home | Profile, follower counts, live contribution chart, recent repos | Tap the chart to replay it, sign out, open any repo |
+| Repos | All your repositories | Filter by Public, Private or Forks |
+| Stars | Repositories you have starred | Open any repo |
+| Inbox | GitHub notifications | Switch Unread / All, mark all as read |
+| Search | Repository and people search | Open repos and user profiles |
+| Repository | Header, topics, licence, README | Star or unstar, browse files, open on GitHub |
+| File viewer | Code with line numbers, rendered Markdown, images and SVG | Select text, open on GitHub |
+| Profile | Any user's profile, chart and repositories | Open their repos |
 
-<p align="center">
-  <img src="assets/how-it-works.png" alt="01 Sign in with a token, 02 see your profile and tap the chart to replay it, 03 explore READMEs, files and stars" width="100%">
-</p>
+**Stability:** Saved crash reports you can share · Data kept across rotation · Offline mode with saved pages · Clear messages for rate limits and expired tokens · Lists load as you scroll · Token encrypted with the Android Keystore · Tests and lint on every build
 
-<sub>Sign in once · tap your chart · explore. No password stored, no tracking.</sub>
+**Design:** Material 3 · Dynamic colour · Large collapsing app bars · Pull to refresh · Edge to edge · Themed icon · Android 12 splash screen
 
----
+## Getting Started
 
-## What It Can Do
+1. Install `Octavia.apk` from the latest release (Android 8.0 or newer).
+2. Tap **Create a token on GitHub**. Scopes `repo`, `notifications` and `read:user` are pre-selected.
+3. Paste the token into Octavia and tap **Sign in**.
 
-<p align="center">
-  <img src="assets/features.png" alt="Live contribution chart; Material You; repos and files; stars; inbox; search; offline mode; light on your limit; endless lists; crash reports; encrypted token; themed icon" width="100%">
-</p>
+The token is encrypted on the device with the Android Keystore and is sent only to `api.github.com`. If the app ever crashes, the report appears the next time you open it, with a **Share** button.
 
-<sub>The contribution chart plays only when you tap it. With "Remove animations" on, it appears instantly.</sub>
+## Technology
 
-<details>
-<summary><b>Screens</b></summary>
-
-| Screen | What you can do |
-|:--|:--|
-| Home | Profile, follower counts, live contribution chart, recently updated repos |
-| Repos | All your repositories, filtered by Public, Private or Forks |
-| Stars | Everything you have starred |
-| Inbox | Notifications, Unread or All, mark all as read |
-| Search | Repositories and people |
-| Repository | README, file browser, star or unstar, open on GitHub |
-| File viewer | Code with line numbers, Markdown, images and SVG, copy |
-| Profile | Any user's profile, chart and repositories |
-
-</details>
-
----
-
-## Install
-
-1. Download `Octavia.apk` from [Releases](https://github.com/Adishura-05/Octavia/releases/latest).
-2. Open it on your phone and tap **Install**. If asked, allow installing apps from this source.
-3. In Octavia, tap **Create a token on GitHub**. The right permissions are already ticked; scroll down and tap **Generate token**.
-4. Copy the token, paste it into Octavia and tap **Sign in**.
-
-**Works on:** Android 8 or newer. Colours follow your wallpaper on Android 12 and newer; the themed icon needs Android 13.
-
-**Updating:** each new release installs over the last one and keeps you signed in.
+Kotlin · Jetpack Compose · Material 3 · Navigation Compose · OkHttp · kotlinx.serialization · Coil · GitHub REST and GraphQL APIs · GitHub Actions
 
 <details>
-<summary><b>What the token can do</b></summary>
+<summary><b>Project files</b></summary>
 
-| Permission | Why |
-|:--|:--|
-| `repo` | Read your repositories, including private ones, and star or unstar |
-| `notifications` | Show your inbox and mark it as read |
-| `read:user` | Show your profile and contribution chart |
-
-The token is encrypted on your phone with the Android Keystore and is only ever sent to `api.github.com`. Signing out removes it. You can revoke it any time in GitHub settings.
-
-</details>
-
-<details>
-<summary><b>Why the app asks for permissions</b></summary>
-
-| Permission | Why |
-|:--|:--|
-| Network | To talk to GitHub |
-
-That is the only one. No camera, storage, contacts or location.
+| File | Contents |
+|---|---|
+| `MainActivity.kt` | Splash, sign-in gate, crash dialog, offline notice, navigation |
+| `CrashLog.kt` | Saves uncaught crashes for the next launch |
+| `data/GitHub.kt` | REST and GraphQL client with cache, offline fallback and error handling |
+| `data/TokenStore.kt` | Keystore-encrypted token storage |
+| `data/Errors.kt`, `data/Paging.kt` | Readable error messages, page merging |
+| `data/Models.kt` | Users, repositories, contents, notifications |
+| `ui/theme/Theme.kt` | Dynamic colour with indigo fallback |
+| `ui/components/Store.kt` | ViewModel data store and paged lists |
+| `ui/components/ContributionChart.kt` | Contribution grid drawn on Canvas |
+| `ui/components/HtmlView.kt` | README and Markdown renderer themed in MD3 |
+| `ui/screens/` | Login, tabs, repository, file and profile screens |
+| `res/drawable/ic_launcher_*.xml` | Adaptive icon: foreground, background, monochrome |
+| `app/src/test/` | Unit tests for parsing, paging and errors |
+| `.github/workflows/build.yml` | Tests, lints and builds the APK; publishes it on `RC-*` tags |
 
 </details>
-
-<details>
-<summary><b>If something goes wrong</b></summary>
-
-If Octavia ever crashes, it saves a report and shows it the next time you open the app. Tap **Share** to send it to the developer.
-
-</details>
-
-<details>
-<summary><b>Check your download</b></summary>
-
-Each release has a `SHA256SUMS.txt`. On a computer, compare it with:
-
-```bash
-sha256sum Octavia.apk
-```
-
-</details>
-
----
-
-## For Developers
-
-<details>
-<summary><b>Building the app yourself</b></summary>
-
-You need Java 17 and the Android SDK (API 35). Then run:
-
-```bash
-./gradlew testDebugUnitTest lintRelease assembleRelease
-```
-
-- Kotlin · Jetpack Compose · Material 3 · Navigation Compose · OkHttp · kotlinx.serialization · Coil
-- GitHub REST API for everything else; GraphQL for the contribution chart.
-- Every push is tested, linted and built by GitHub Actions. Pushing an `RC-*` tag publishes a release with the APK and `SHA256SUMS.txt`.
-- The README graphics are drawn by `tools/readme_art.py`.
-
-| Folder | Contents |
-|:--|:--|
-| `data/` | GitHub client with cache and offline fallback, encrypted token, error messages, paging |
-| `ui/components/` | Data store, contribution chart, README viewer, shared cards |
-| `ui/screens/` | Sign-in, tabs, repository, file and profile screens |
-| `app/src/test/` | Unit tests |
-
-</details>
-
----
 
 ## Credits
 
 | Contributor | Role |
-|:--|:--|
+|---|---|
 | Aditya Sai Prasad, M.Sc Agri Entomology (ASRB NET) | Concept and Science |
-| Claude Opus 5.5 | Development and Design |
+| Claude Opus 5.5 | Development |
 
 <details>
-<summary><b>Other software and fonts</b></summary>
+<summary><b>Libraries</b></summary>
 
 | Component | Licence |
-|:--|:--|
-| Jetpack Compose, Material 3 and AndroidX libraries | Apache 2.0 |
-| OkHttp, Coil | Apache 2.0 |
+|---|---|
+| Jetpack Compose, Material 3, AndroidX | Apache 2.0 |
+| OkHttp | Apache 2.0 |
 | kotlinx.serialization, kotlinx.coroutines | Apache 2.0 |
-| Material icons | Apache 2.0 |
-| Inter font (README graphics) | SIL OFL 1.1 |
+| Coil | Apache 2.0 |
 
 </details>
-
----
 
 ## Releases
 
 | Release | Title | Date |
-|:--|:--|:--|
-| RC III | Pulse | 7 Dec 2026 |
-| RC II | Bastion | 7 Dec 2026 |
-| RC I | Genesis | 7 Dec 2026 |
-
-See the [Changelog](CHANGELOG.md) for what changed in each release.
-
----
+|---|---|---|
+| RC III | Live Chart | 7 Dec 2026 |
+| RC II | Stability | 7 Dec 2026 |
+| RC I | First build | 7 Dec 2026 |
 
 ## License
 
-Octavia is free and open source under the **MIT** licence (see [LICENSE](LICENSE)). It is not affiliated with or endorsed by GitHub.
+Released under the MIT License.
 
-<p align="center">
-  <sub>Built with Kotlin and Jetpack Compose · Powered by the GitHub API</sub><br>
-  <sub>GitHub</sub>
-</p>
+<p align="center"><sub><a href="https://github.com/Adishura-05/Octavia">GitHub</a></sub></p>

@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/octavia_fg" android:fillType="evenOdd" android:pathData="M54,20 C69,20 77,31 77,43 C77,51 73,56 68,59 L40,59 C35,56 31,51 31,43 C31,31 39,20 54,20Z M42,44 a3.6,4.6 0 1,0 7.2,0 a3.6,4.6 0 1,0 -7.2,0z M58.8,44 a3.6,4.6 0 1,0 7.2,0 a3.6,4.6 0 1,0 -7.2,0z" />
+    <path android:strokeColor="@color/octavia_fg" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M41,58 C35,63 30,66 31,72 C32,77 38,77 38,73" />
+    <path android:strokeColor="@color/octavia_fg" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M67,58 C73,63 78,66 77,72 C76,77 70,77 70,73" />
+    <path android:strokeColor="@color/octavia_fg" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M49,60 C48,66 47,69 47,72" />
+    <path android:strokeColor="@color/octavia_fg" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M59,60 C60,66 61,69 61,72" />
+    <path android:fillColor="@color/octavia_fg" android:fillType="evenOdd" android:pathData="M41.8,77 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0z M44.7,77 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0z" />
+    <path android:fillColor="@color/octavia_fg" android:fillType="evenOdd" android:pathData="M55.8,77 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0z M58.7,77 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0z" />
+</vector>

@@ -1,0 +1,7 @@
+<resources>
+    <color name="splash_bg">#121318</color>
+
+    <style name="Theme.Octavia" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_bg</item>
+    </style>
+</resources>
