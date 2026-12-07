@@ -1,24 +1,26 @@
 <h1 align="center">Octavia Changelog</h1>
 
 <p align="center">
-  <a href="#rc-iii">RC III</a> ·
-  <a href="#rc-ii">RC II</a> ·
-  <a href="#rc-i">RC I</a>
+  <a href="#rc-iii--pulse">RC III</a> ·
+  <a href="#rc-ii--bastion">RC II</a> ·
+  <a href="#rc-i--genesis">RC I</a>
 </p>
 
 ## Release Summary
 
 | Release | Title | Date | Focus |
 |---|---|---|---|
-| RC III | Live Chart | 7 Dec 2026 | Tap-to-replay contribution animation |
-| RC II | Stability | 7 Dec 2026 | Crash reports, offline mode, paging, encrypted token |
-| RC I | First build | 7 Dec 2026 | Material You GitHub client |
+| RC III | Pulse | 7 Dec 2026 | Tap-to-replay contribution animation |
+| RC II | Bastion | 7 Dec 2026 | Crash reports, offline mode, paging, encrypted token |
+| RC I | Genesis | 7 Dec 2026 | Material You GitHub client |
 
-## RC III
+## RC III · Pulse
 
 *7 December 2026*
 
 **Added**
+- README in the F3Nyx layout, with new banner, How It Works and features graphics.
+- Each release now includes `SHA256SUMS.txt`.
 - Live contribution chart: tap it to replay. Squares pop in from today back through the year while the total counts up.
 - Light haptic tap, and the chart scrolls back to the latest weeks before it plays.
 
@@ -27,7 +29,7 @@
 - Android's "Remove animations" setting shows the chart instantly.
 - The first month label shows when the chart begins early in that month.
 
-## RC II
+## RC II · Bastion
 
 *7 December 2026*
 
@@ -54,7 +56,7 @@
 - README pages no longer reload on every redraw.
 - A quick double back tap could empty the screen stack.
 
-## RC I
+## RC I · Genesis
 
 *7 December 2026*
 
