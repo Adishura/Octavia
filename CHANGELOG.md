@@ -1,6 +1,7 @@
 <h1 align="center">Octavia Changelog</h1>
 
 <p align="center">
+  <a href="#rc-vii--nautilus">RC VII</a> ·
   <a href="#rc-vi--kraken">RC VI</a> ·
   <a href="#rc-v--tidal">RC V</a> ·
   <a href="#rc-iv--tetrix">RC IV</a> ·
@@ -13,12 +14,24 @@
 
 | Release | Title | Date | Focus |
 |---|---|---|---|
+| RC VII | Nautilus | 8 Dec 2026 | Releases: draft, attach files, publish |
 | RC VI | Kraken | 7 Dec 2026 | Upload files, terminal octopus icon |
 | RC V | Tidal | 7 Dec 2026 | Pull to refresh on repository pages |
 | RC IV | Tetrix | 7 Dec 2026 | Compact top bar, wallpaper-coloured icon |
 | RC III | Pulse | 7 Dec 2026 | Tap-to-replay contribution animation |
 | RC II | Bastion | 7 Dec 2026 | Crash reports, offline mode, paging, encrypted token |
 | RC I | Genesis | 7 Dec 2026 | Material You GitHub client |
+
+## RC VII · Nautilus
+
+*8 December 2026*
+
+**Added**
+- **Releases** tab on every repository, with Draft, Pre-release and Latest badges.
+- Release page with rendered notes and attached files showing size, download count and SHA-256.
+- **Draft release**: tag, branch, title, notes and pre-release switch; **Import notes from .md file** fills the notes (and the title from its first heading).
+- **Attach files** to a release with the same sheet as uploads: progress, replace warning and retry. Files up to 1 GB.
+- **Edit**, **Publish** and **Delete** a release, each with a confirm step. Deleting keeps the tag.
 
 ## RC VI · Kraken
 
