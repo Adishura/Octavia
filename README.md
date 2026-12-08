@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Adishura-05/Octavia/releases/latest"><img src="https://img.shields.io/github/v/release/Adishura-05/Octavia?style=flat-square&label=release&color=7C8CFF&labelColor=1B1B1F" alt="Latest release"></a>
+  <a href="https://github.com/Adishura-05/Octavia/releases/latest"><img src="https://img.shields.io/badge/release-RC%20VI-7C8CFF?style=flat-square&labelColor=1B1B1F" alt="Release RC VI"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-AAB6FF?style=flat-square&labelColor=1B1B1F&logo=android&logoColor=white" alt="Android 8.0 or newer">
   <img src="https://img.shields.io/badge/Material-You-C59BFF?style=flat-square&labelColor=1B1B1F&logo=materialdesign&logoColor=white" alt="Material You">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-A0A0A8?style=flat-square&labelColor=1B1B1F" alt="Apache 2.0 licence"></a>
@@ -75,7 +75,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 
 **Works on:** Android 8 or newer. On Android 12 and newer the app takes its colours from your wallpaper. Themed icons need Android 13 and a launcher that supports them.
 
-**Updating:** each new release installs over the last one and keeps you signed in.
+**Updating:** each new release installs over the last one and keeps you signed in. Coming from a build before RC VI? Uninstall it once first: RC VI is signed with a new key.
 
 <details>
 <summary><b>Uploading files</b></summary>
@@ -136,10 +136,11 @@ If Octavia ever crashes, it saves a report and shows it the next time you open t
 <details>
 <summary><b>Check your download</b></summary>
 
-Each release has a `SHA256SUMS.txt`. On a computer, compare it with:
+Each release has `SHA256SUMS.txt` and `SHA1SUMS.txt`. Compare them with:
 
 ```bash
 sha256sum Octavia.apk
+sha1sum Octavia.apk
 ```
 
 </details>
@@ -159,8 +160,8 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 - Kotlin · Jetpack Compose · Material 3 · Navigation Compose · OkHttp · kotlinx.serialization · Coil
 - GitHub REST API for everything else; GraphQL for the contribution chart.
-- Every push is tested, linted and built by GitHub Actions. Pushing an `RC-*` tag publishes a release with the APK and `SHA256SUMS.txt`.
-- The README graphics are drawn by `tools/readme_art.py`.
+- Every push is tested, linted and built by GitHub Actions. Pushing an `RC-*` tag publishes a release with the APK, `SHA256SUMS.txt` and `SHA1SUMS.txt`.
+- The README graphics are drawn by `tools/readme_art.py`, the icon by `tools/terminal_octopus.py`.
 
 | Folder | Contents |
 |:--|:--|
@@ -168,6 +169,37 @@ You need Java 17 and the Android SDK (API 35). Then run:
 | `ui/components/` | Data store, contribution chart, README viewer, shared cards |
 | `ui/screens/` | Sign-in, tabs, repository, file and profile screens |
 | `app/src/test/` | Unit tests |
+
+</details>
+
+<details>
+<summary><b>Forking Octavia</b></summary>
+
+1. In `app/build.gradle.kts`, change `applicationId` (for example `com.yourname.octavia`). Otherwise your build clashes with the official app on the same phone.
+2. In `app/src/main/res/values/strings.xml`, change `app_name`.
+3. Add your own signing secrets (below). Without them, GitHub Actions still builds an APK, signed with a temporary debug key, which is fine for testing.
+
+</details>
+
+<details>
+<summary><b>Signing releases</b></summary>
+
+Release builds are signed in GitHub Actions with a key kept in **Settings → Secrets and variables → Actions**. The key never goes in the repository.
+
+| Secret | Value |
+|:--|:--|
+| `KEYSTORE_BASE64` | The keystore file as base64 (`base64 -w0 release.jks`) |
+| `KEYSTORE_PASSWORD` | Keystore password |
+| `KEY_ALIAS` | Key alias |
+| `KEY_PASSWORD` | Key password |
+
+Create a key with:
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias octavia -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Keep a private backup of the keystore and its password: without them, existing installs can't be updated.
 
 </details>
 
