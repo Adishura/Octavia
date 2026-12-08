@@ -94,7 +94,7 @@ Before anything is sent you see the folder, branch and commit message, and a war
 <summary><b>Publishing a release</b></summary>
 
 1. Open a repository → **Releases** → **Draft release**.
-2. Enter the tag (for example `RC-VII`), title and notes, or tap **Import notes from .md file**. Tap **Save draft**.
+2. Enter the tag (for example `RC-VI`), title and notes, or tap **Import notes from .md file**. Tap **Save draft**.
 3. On the draft's page, open **Files** → **Attach files** and add your APK (up to 1 GB each).
 4. Tap **⋮ → Publish**. GitHub creates the tag and the release goes live.
 
@@ -199,8 +199,7 @@ You need Java 17 and the Android SDK (API 35). Then run:
 
 | Release | Title | Date |
 |:--|:--|:--|
-| RC VII | Nautilus | 8 Dec 2026 |
-| RC VI | Kraken | 7 Dec 2026 |
+| RC VI | Kraken | 8 Dec 2026 |
 | RC V | Tidal | 7 Dec 2026 |
 | RC IV | Tetrix | 7 Dec 2026 |
 | RC III | Pulse | 7 Dec 2026 |
