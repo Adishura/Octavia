@@ -1,6 +1,12 @@
 package com.adishura.octavia
 
 import android.content.Intent
+import android.widget.Toast
+import androidx.core.content.IntentCompat
+import androidx.compose.runtime.LaunchedEffect
+import com.adishura.octavia.ui.screens.PickRepoScreen
+import com.adishura.octavia.ui.screens.ReleaseScreen
+import com.adishura.octavia.ui.screens.ReleaseEditScreen
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -60,6 +66,31 @@ import com.adishura.octavia.ui.theme.OctaviaTheme
 
 class MainActivity : ComponentActivity() {
     private val main = Handler(Looper.getMainLooper())
+    /** Files handed to Octavia with "Share". Kept until uploaded or cancelled. */
+    private val shared = mutableStateOf<List<Uri>>(emptyList())
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        readShare(intent)
+    }
+
+    private fun readShare(intent: Intent?) {
+        if (intent == null) return
+        val uris = when (intent.action) {
+            Intent.ACTION_SEND -> listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+            Intent.ACTION_SEND_MULTIPLE ->
+                IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+            else -> return
+        }.ifEmpty {
+            intent.clipData?.let { c -> (0 until c.itemCount).mapNotNull { c.getItemAt(it).uri } }.orEmpty()
+        }
+        if (uris.isEmpty()) {
+            Toast.makeText(this, "Octavia can upload files, not text", Toast.LENGTH_SHORT).show()
+            return
+        }
+        shared.value = uris.distinct()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -67,6 +98,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val store = TokenStore(this)
         val crash = CrashLog.read(this)
+        if (savedInstanceState == null) readShare(intent)
 
         setContent {
             OctaviaTheme {
@@ -91,7 +123,11 @@ class MainActivity : ComponentActivity() {
                         }
                         CompositionLocalProvider(LocalGitHub provides gh) {
                             Box(Modifier.fillMaxSize()) {
-                                OctaviaNav(current) { store.token = null; token = null }
+                                OctaviaNav(
+                                    token = current,
+                                    shared = shared.value,
+                                    clearShared = { shared.value = emptyList() },
+                                ) { store.token = null; token = null }
                                 OfflinePill(gh, Modifier.align(Alignment.BottomCenter))
                             }
                         }
@@ -170,8 +206,17 @@ private fun CrashDialog(text: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun OctaviaNav(token: String, onSignOut: () -> Unit) {
+private fun OctaviaNav(
+    token: String,
+    shared: List<Uri>,
+    clearShared: () -> Unit,
+    onSignOut: () -> Unit,
+) {
     val nav = rememberNavController()
+    // A share arrived: ask which repository it goes to.
+    LaunchedEffect(shared) {
+        if (shared.isNotEmpty()) nav.navigate("pick") { launchSingleTop = true }
+    }
     val e: (String) -> String = { Uri.encode(it) }
     fun repo(owner: String, name: String) = nav.navigate("repo/${e(owner)}/${e(name)}")
     fun user(login: String) = nav.navigate("user/${e(login)}")
@@ -194,11 +239,26 @@ private fun OctaviaNav(token: String, onSignOut: () -> Unit) {
                 onSignOut = onSignOut,
             )
         }
-        composable("repo/{owner}/{name}") { b ->
+        composable("pick") {
+            PickRepoScreen(
+                count = shared.size,
+                onPick = { r -> nav.navigate("repo/${e(r.owner.login)}/${e(r.name)}?share=true") },
+                onCancel = { clearShared(); back() },
+            )
+        }
+        composable(
+            "repo/{owner}/{name}?share={share}",
+            arguments = listOf(navArgument("share") { type = NavType.BoolType; defaultValue = false }),
+        ) { b ->
             val owner = b.arguments?.getString("owner").orEmpty()
             val name = b.arguments?.getString("name").orEmpty()
+            val sharing = b.arguments?.getBoolean("share") == true
             RepoScreen(
                 owner, name,
+                shared = if (sharing) shared else emptyList(),
+                onSharedDone = clearShared,
+                onRelease = { id -> nav.navigate("release/${e(owner)}/${e(name)}/$id") },
+                onNewRelease = { nav.navigate("releaseEdit/${e(owner)}/${e(name)}") },
                 onBack = ::back,
                 onUser = ::user,
                 onFile = { r, item ->
@@ -222,6 +282,38 @@ private fun OctaviaNav(token: String, onSignOut: () -> Unit) {
                 size = a?.getLong("size") ?: 0L,
                 token = token,
                 onBack = ::back,
+            )
+        }
+        composable(
+            "release/{owner}/{name}/{id}",
+            arguments = listOf(navArgument("id") { type = NavType.LongType }),
+        ) { b ->
+            val owner = b.arguments?.getString("owner").orEmpty()
+            val name = b.arguments?.getString("name").orEmpty()
+            ReleaseScreen(
+                owner, name, b.arguments?.getLong("id") ?: 0L,
+                onBack = ::back,
+                onEdit = { id -> nav.navigate("releaseEdit/${e(owner)}/${e(name)}?id=$id") },
+            )
+        }
+        composable(
+            "releaseEdit/{owner}/{name}?id={id}",
+            arguments = listOf(navArgument("id") { type = NavType.LongType; defaultValue = -1L }),
+        ) { b ->
+            val owner = b.arguments?.getString("owner").orEmpty()
+            val name = b.arguments?.getString("name").orEmpty()
+            val id = b.arguments?.getLong("id")?.takeIf { it > 0 }
+            ReleaseEditScreen(
+                owner, name, id,
+                onBack = ::back,
+                onSaved = { newId, created ->
+                    if (created) {
+                        // New draft: go straight to its page so files can be attached.
+                        nav.navigate("release/${e(owner)}/${e(name)}/$newId") {
+                            popUpTo("releaseEdit/{owner}/{name}?id={id}") { inclusive = true }
+                        }
+                    } else back()
+                },
             )
         }
         composable("user/{login}") { b ->

@@ -1,8 +1,8 @@
 <resources>
-    <color name="octavia_bg">#1E1F3D</color>
-    <color name="octavia_fg">#BAC3FF</color>
-    <color name="splash_bg">#FBF8FF</color>
-    <color name="splash_fg">#5B63D3</color>
+    <!-- Icon: black on white in light mode, white on black in dark mode -->
+    <color name="octavia_bg">#FFFFFF</color>
+    <color name="octavia_fg">#111111</color>
+    <color name="splash_bg">#FFFFFF</color>
 
     <style name="Theme.Octavia" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/splash_bg</item>
@@ -11,6 +11,7 @@
     <style name="Theme.Octavia.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_splash</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/octavia_bg</item>
         <item name="postSplashScreenTheme">@style/Theme.Octavia</item>
     </style>
 </resources>

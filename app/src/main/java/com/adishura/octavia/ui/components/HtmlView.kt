@@ -2,6 +2,7 @@ package com.adishura.octavia.ui.components
 
 import android.annotation.SuppressLint
 import android.graphics.Color as AColor
+import android.view.MotionEvent
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -23,7 +24,7 @@ private fun Color.css(): String {
  */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun HtmlView(html: String, baseUrl: String, modifier: Modifier = Modifier) {
+fun HtmlView(html: String, baseUrl: String, modifier: Modifier = Modifier, pull: PullState? = null) {
     val c = MaterialTheme.colorScheme
     val css = """
         <style>
@@ -50,7 +51,7 @@ fun HtmlView(html: String, baseUrl: String, modifier: Modifier = Modifier) {
     AndroidView(
         modifier = modifier,
         factory = { ctx ->
-            WebView(ctx).apply {
+            PullWebView(ctx, pull).apply {
                 setBackgroundColor(AColor.TRANSPARENT)
                 settings.javaScriptEnabled = false
                 settings.loadWithOverviewMode = true
@@ -71,4 +72,53 @@ fun HtmlView(html: String, baseUrl: String, modifier: Modifier = Modifier) {
         },
         onRelease = { it.destroy() },
     )
+}
+
+/**
+ * WebView that hands a downward drag at the very top of the page to [pull],
+ * so pull-to-refresh works on the README too.
+ */
+@SuppressLint("ViewConstructor", "ClickableViewAccessibility")
+private class PullWebView(context: android.content.Context, private val pull: PullState?) : WebView(context) {
+    private var lastY = 0f
+    private var pulling = false
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val p = pull ?: return super.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { lastY = event.y; pulling = false }
+            MotionEvent.ACTION_MOVE -> {
+                val dy = event.y - lastY
+                lastY = event.y
+                val atTop = !canScrollVertically(-1)
+                if (atTop && (dy > 0 || pulling)) {
+                    p.drag(dy)
+                    val nowPulling = p.distance > 0f
+                    if (nowPulling && !pulling) {
+                        // Stop the WebView treating this gesture as a tap or scroll.
+                        val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+                        super.onTouchEvent(cancel)
+                        cancel.recycle()
+                    }
+                    if (nowPulling) { pulling = true; return true }
+                    if (pulling) {
+                        // Pulled back to zero: hand the gesture back to the page.
+                        pulling = false
+                        val down = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_DOWN }
+                        super.onTouchEvent(down)
+                        down.recycle()
+                        return true
+                    }
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (pulling) {
+                    pulling = false
+                    p.release()
+                    return true
+                }
+            }
+        }
+        return super.onTouchEvent(event)
+    }
 }

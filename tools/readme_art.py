@@ -27,6 +27,9 @@ I = {
  "speed": "M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z",
  "key": "M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z",
  "touch": "M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z",
+ "upload": "M19.35,10.04C18.67,6.59 15.64,4 12,4 9.11,4 6.6,5.64 5.35,8.04 2.34,8.36 0,10.91 0,14c0,3.31 2.69,6 6,6h13c2.76,0 5,-2.24 5,-5 0,-2.64 -2.05,-4.78 -4.65,-4.96zM14,13v4h-4v-4H7l5,-5 5,5h-3z",
+ "refresh": "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",
+ "tag": "M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z",
  "done_all": "M18,7l-1.41,-1.41 -6.34,6.34 1.41,1.41L18,7zM22.24,5.59L11.66,16.17 7.48,12l-1.41,1.41L11.66,19l12,-12 -1.42,-1.41zM0.41,13.41L6,19l1.41,-1.41L1.83,12 0.41,13.41z",
 }
 def ic(name, size=20, color="currentColor"):
@@ -35,8 +38,9 @@ def ic(name, size=20, color="currentColor"):
 # Octavia logo (icon A) from the concepts file
 import os
 body = open(os.path.join(os.path.dirname(__file__), "octavia_logo.svgfrag")).read()
-def logo(size, color):
-    return f'<svg width="{size}" height="{size}" viewBox="0 0 108 108">{body.replace("{fg}", color)}</svg>'
+def logo(size, color=None):
+    # The kraken icon on its light background, as it appears on the home screen.
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 108 108"><circle cx="54" cy="54" r="54" fill="#000000"/>{body}</svg>'
 
 ACC = "#AAB6FF"      # accent (indigo, dynamic-colour style)
 ACC2 = "#7C8CFF"
@@ -146,8 +150,7 @@ def phone(inner, extra=""):
 
 def home_screen(partial=None):
     return phone(f'''
-      <div class="topbar"><span style="flex:1"></span><div class="iconbtn">{ic("logout",22)}</div></div>
-      <div class="largetitle">Octavia</div>
+      <div class="topbar"><span style="flex:1;font-size:21px;padding-left:12px">Octavia</span><div class="iconbtn">{ic("logout",22)}</div></div>
       <div class="content">
         <div style="display:flex;align-items:center;gap:14px;padding:0 20px">
           <div class="av" style="width:62px;height:62px"></div>
@@ -187,7 +190,7 @@ def repo_screen():
 def login_screen():
     return phone(f'''
       <div class="content" style="display:flex;flex-direction:column;align-items:center;padding:70px 26px 0">
-        <div style="width:112px;height:112px;border-radius:28px;background:#3A3F6B;display:flex;align-items:center;justify-content:center">{logo(100,"#DDE1FF")}</div>
+        <div style="width:112px;height:112px;border-radius:28px;background:#000000;display:flex;align-items:center;justify-content:center;overflow:hidden">{logo(112)}</div>
         <div style="font-size:34px;margin-top:22px">Octavia</div>
         <div class="muted" style="font-size:13.5px;margin-top:2px">A Material You client for GitHub</div>
         <div style="width:100%;margin-top:34px;border:1.5px solid {ACC};border-radius:6px;height:54px;position:relative;display:flex;align-items:center;padding:0 14px">
@@ -208,13 +211,13 @@ banner = page(f'''<div class="grid-bg"></div>
     <div class="mono" style="color:{ACC};letter-spacing:7px;font-size:19px;display:flex;align-items:center;gap:18px">
       <span style="width:44px;height:2px;background:{ACC}"></span>GITHUB FOR ANDROID</div>
     <div style="display:flex;align-items:center;gap:26px;margin-top:30px">
-      <div style="width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A3F7B,#1E1F3D);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(124,140,255,.35),inset 0 0 0 1px rgba(255,255,255,.08)">{logo(104,"#C3CBFF")}</div>
+      <div style="width:116px;height:116px;border-radius:50%;background:#000000;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 60px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.22)">{logo(116)}</div>
       <div style="font-size:120px;font-weight:800;letter-spacing:-4px;line-height:1;background:linear-gradient(180deg,#FFFFFF,#C9CEF0);-webkit-background-clip:text;color:transparent">Octavia</div></div>
     <div style="font-size:33px;line-height:1.35;margin-top:34px;color:#D2D2DC"><b style="color:#fff">Your GitHub,</b> in Material You.<br><span style="color:#B5B5C2">Fast, light and built for stability.</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;width:760px">
-      {"".join(f'<div style="display:flex;align-items:center;gap:10px;padding:13px 22px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-size:21px">{ic(i,22,ACC)}{t}</div>' for i,t in [("palette","Material You"),("grid","Live chart"),("cloud_off","Offline mode"),("lock","Encrypted token")])}
+      {"".join(f'<div style="display:flex;align-items:center;gap:10px;padding:13px 22px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-size:21px">{ic(i,22,ACC)}{t}</div>' for i,t in [("palette","Material You"),("grid","Live chart"),("upload","Upload files"),("tag","Releases"),("cloud_off","Offline mode")])}
     </div></div>
-  <div class="mono" style="position:absolute;left:96px;bottom:54px;letter-spacing:5px;font-size:17px;color:#8E8EA0">RC III · PULSE · OPEN SOURCE · MIT</div>
+  <div class="mono" style="position:absolute;left:96px;bottom:54px;letter-spacing:5px;font-size:17px;color:#8E8EA0">RC VII · NAUTILUS · OPEN SOURCE · APACHE 2.0</div>
   <div style="position:absolute;right:300px;top:96px;transform:scale(.92);transform-origin:top right;opacity:.96">{repo_screen()}</div>
   <div style="position:absolute;right:40px;top:150px;transform:scale(.92);transform-origin:top right">{home_screen()}</div>
 ''', 1774, 886)
@@ -237,29 +240,31 @@ how = page(f'''<div style="display:flex;justify-content:center;align-items:flex-
 feats = [
  ("grid", "Live contribution chart", "Tap it to watch your year fill in"),
  ("palette", "Material You", "Colours follow your wallpaper"),
+ ("upload", "Upload files", "Pick, share or drag in split screen"),
+ ("refresh", "Pull to refresh", "Repos update with one pull"),
  ("repo", "Repos and files", "Code, Markdown and images"),
  ("star", "Stars", "Star, unstar and browse"),
  ("bell", "Inbox", "Notifications, mark all as read"),
  ("search", "Search", "Repositories and people"),
  ("cloud_off", "Offline mode", "Saved pages, no network needed"),
  ("speed", "Light on your limit", "Unchanged pages don't count"),
- ("infinite", "Endless lists", "More loads as you scroll"),
+ ("tag", "Releases", "Draft, attach APKs, publish"),
  ("bug", "Crash reports", "Saved and ready to share"),
  ("lock", "Encrypted token", "Kept safe by Android Keystore"),
- ("touch", "Themed icon", "Matches your home screen"),
+ ("touch", "Light and dark icon", "Black or white with your theme"),
 ]
 cards = "".join(f'''<div style="display:flex;align-items:center;gap:22px;padding:26px 26px;border-radius:24px;background:rgba(27,27,34,.92);border:1px solid #2A2A33">
    <div style="width:76px;height:76px;border-radius:50%;background:rgba(124,140,255,.12);border:1px solid rgba(170,182,255,.28);display:flex;align-items:center;justify-content:center;flex:none">{ic(i,34,ACC)}</div>
    <div><div style="font-size:31px;font-weight:600;letter-spacing:-.3px">{t}</div><div style="font-size:24px;color:#9E9DAB;white-space:nowrap;margin-top:6px">{s}</div></div></div>''' for i, t, s in feats)
 features = page(f'''<div style="padding:66px 48px 0">
-   <div class="mono" style="text-align:center;color:{ACC};letter-spacing:8px;font-size:21px">OCTAVIA · PULSE</div>
+   <div class="mono" style="text-align:center;color:{ACC};letter-spacing:8px;font-size:21px">OCTAVIA · NAUTILUS</div>
    <div style="text-align:center;font-size:62px;font-weight:700;margin:18px 0 48px;letter-spacing:-1px">What it can do</div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">{cards}</div></div>''', 1200, 1150)
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">{cards}</div></div>''', 1200, 1300)
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"])
     pg = b.new_page(device_scale_factor=1)
-    for name, html, w, h in [("banner", banner, 1774, 886), ("how-it-works", how, 1800, 1130), ("features", features, 1200, 1150)]:
+    for name, html, w, h in [("banner", banner, 1774, 886), ("how-it-works", how, 1800, 1130), ("features", features, 1200, 1300)]:
         pg.set_viewport_size({"width": w, "height": h})
         pg.set_content(html)
         pg.wait_for_timeout(300)

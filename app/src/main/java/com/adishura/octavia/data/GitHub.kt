@@ -45,6 +45,13 @@ class GitHub(
         .apply { if (cacheDir != null) cache(Cache(File(cacheDir, "http"), 30L * 1024 * 1024)) }
         .build()
 
+    // Uploads can take a while for GitHub to process: give them longer.
+    private val slowClient = client.newBuilder()
+        .writeTimeout(300, TimeUnit.SECONDS)
+        .readTimeout(300, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(false)
+        .build()
+
     private val base = "https://api.github.com"
     private val jsonType = "application/json".toMediaType()
     private val _offline = MutableStateFlow(false)
@@ -69,11 +76,12 @@ class GitHub(
         accept: String = "application/vnd.github+json",
         body: RequestBody? = null,
         allow404: Boolean = false,
+        slow: Boolean = false,
     ): Pair<Int, String> = withContext(Dispatchers.IO) {
         val url = if (path.startsWith("http")) path else base + path
         val isGet = method == "GET"
         val response: Response = try {
-            client.newCall(request(url, method, accept, body, if (isGet) NO_CACHE else null))
+            (if (slow) slowClient else client).newCall(request(url, method, accept, body, if (isGet) NO_CACHE else null))
                 .execute()
                 .also { _offline.value = false }
         } catch (e: IOException) {
@@ -154,6 +162,80 @@ class GitHub(
             put("text", text); put("mode", "gfm"); put("context", context)
         }.toString().toRequestBody(jsonType)
         return call("/markdown", method = "POST", accept = "text/html", body = body).second
+    }
+
+    // ---- Upload ----
+    /** What is at [path] now: null if nothing, else (type, sha). */
+    suspend fun pathInfo(owner: String, name: String, branch: String, path: String): Pair<String, String>? {
+        val (code, body) = call(
+            "/repos/${enc(owner)}/${enc(name)}/contents/${encPath(path)}?ref=${enc(branch)}",
+            allow404 = true,
+        )
+        if (code == 404) return null
+        val el = json.parseToJsonElement(body)
+        if (el !is kotlinx.serialization.json.JsonObject) return "dir" to ""
+        val type = el["type"]?.jsonPrimitive?.content ?: "file"
+        return type to (el["sha"]?.jsonPrimitive?.content ?: "")
+    }
+
+    /** Creates or replaces one file as a single commit. Pass [sha] to replace an existing file. */
+    suspend fun uploadFile(
+        resolver: android.content.ContentResolver,
+        file: LocalFile,
+        owner: String,
+        name: String,
+        branch: String,
+        path: String,
+        message: String,
+        sha: String?,
+        onProgress: (Float) -> Unit,
+    ) {
+        val body = StreamingUploadBody(resolver, file.uri, file.size, message, branch, sha, onProgress)
+        call("/repos/${enc(owner)}/${enc(name)}/contents/${encPath(path)}", method = "PUT", body = body, slow = true)
+    }
+
+    // ---- Releases ----
+    suspend fun releases(owner: String, name: String, page: Int): List<Release> =
+        get("/repos/${enc(owner)}/${enc(name)}/releases?per_page=$PER_PAGE&page=$page")
+
+    /** Id of the release GitHub marks as Latest, or null. */
+    suspend fun latestReleaseId(owner: String, name: String): Long? {
+        val (code, body) = call("/repos/${enc(owner)}/${enc(name)}/releases/latest", allow404 = true)
+        if (code == 404) return null
+        return json.decodeFromString<Release>(body).id
+    }
+
+    suspend fun release(owner: String, name: String, id: Long): Release =
+        get("/repos/${enc(owner)}/${enc(name)}/releases/$id")
+
+    private fun releaseJson(tag: String, target: String, title: String, notes: String, draft: Boolean, prerelease: Boolean) =
+        buildJsonObject {
+            put("tag_name", tag); put("target_commitish", target); put("name", title)
+            put("body", notes); put("draft", draft); put("prerelease", prerelease)
+        }.toString().toRequestBody(jsonType)
+
+    suspend fun createRelease(owner: String, name: String, tag: String, target: String, title: String, notes: String, draft: Boolean, prerelease: Boolean): Release =
+        json.decodeFromString(
+            call("/repos/${enc(owner)}/${enc(name)}/releases", method = "POST",
+                body = releaseJson(tag, target, title, notes, draft, prerelease)).second,
+        )
+
+    suspend fun updateRelease(owner: String, name: String, id: Long, tag: String, target: String, title: String, notes: String, draft: Boolean, prerelease: Boolean): Release =
+        json.decodeFromString(
+            call("/repos/${enc(owner)}/${enc(name)}/releases/$id", method = "PATCH",
+                body = releaseJson(tag, target, title, notes, draft, prerelease)).second,
+        )
+
+    suspend fun deleteRelease(owner: String, name: String, id: Long) {
+        call("/repos/${enc(owner)}/${enc(name)}/releases/$id", method = "DELETE")
+    }
+
+    suspend fun deleteAsset(owner: String, name: String, assetId: Long) {
+        call("/repos/${enc(owner)}/${enc(name)}/releases/assets/$assetId", method = "DELETE")
+    }
+
+    suspend fun uploadAsset(uploadUrlTemplate: String, fileName: String, body: RequestBody) {
+        call(assetUploadUrl(uploadUrlTemplate, fileName), method = "POST", body = body, slow = true)
     }
 
     // ---- Stars ----

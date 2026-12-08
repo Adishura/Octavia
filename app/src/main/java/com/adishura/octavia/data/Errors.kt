@@ -35,6 +35,8 @@ fun httpErrorMessage(
         "GitHub asked us to slow down. Try again in ${retryAfterSec}s."
     code == 403 -> apiMessage ?: "You don't have access to this."
     code == 404 -> "Not found. It may be private or deleted."
+    code == 409 -> "The file changed on GitHub meanwhile. Try again."
+    code == 413 -> "This file is too large for GitHub to accept here."
     code == 422 -> apiMessage ?: "GitHub couldn't process this request."
     code >= 500 -> "GitHub is having trouble right now (HTTP $code). Try again shortly."
     else -> apiMessage ?: "HTTP $code"

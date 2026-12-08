@@ -45,7 +45,11 @@ data class Repo(
     @SerialName("html_url") val htmlUrl: String = "",
     val license: License? = null,
     val topics: List<String> = emptyList(),
+    val permissions: RepoPermissions? = null,
 )
+
+@Serializable
+data class RepoPermissions(val push: Boolean = false, val admin: Boolean = false)
 
 @Serializable
 data class License(val name: String? = null, @SerialName("spdx_id") val spdx: String? = null)
@@ -77,6 +81,38 @@ data class Subject(val title: String, val type: String, val url: String? = null)
 data class SearchResult<T>(
     @SerialName("total_count") val totalCount: Int = 0,
     val items: List<T> = emptyList(),
+)
+
+@Serializable
+data class Release(
+    val id: Long,
+    @SerialName("tag_name") val tag: String = "",
+    val name: String? = null,
+    val body: String? = null,
+    val draft: Boolean = false,
+    val prerelease: Boolean = false,
+    @SerialName("created_at") val createdAt: String? = null,
+    @SerialName("published_at") val publishedAt: String? = null,
+    @SerialName("html_url") val htmlUrl: String = "",
+    @SerialName("upload_url") val uploadUrl: String = "",
+    @SerialName("target_commitish") val target: String = "",
+    val author: Owner? = null,
+    val assets: List<Asset> = emptyList(),
+) {
+    val title: String get() = name?.takeIf { it.isNotBlank() } ?: tag
+}
+
+@Serializable
+data class Asset(
+    val id: Long,
+    val name: String,
+    val size: Long = 0,
+    @SerialName("download_count") val downloads: Int = 0,
+    @SerialName("browser_download_url") val downloadUrl: String = "",
+    @SerialName("content_type") val contentType: String? = null,
+    /** "sha256:…" when GitHub provides it. */
+    val digest: String? = null,
+    val state: String? = null,
 )
 
 data class ContributionDay(val date: String, val count: Int, val weekday: Int)
