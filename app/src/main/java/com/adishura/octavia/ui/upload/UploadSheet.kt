@@ -248,9 +248,17 @@ class UploadViewModel : ViewModel() {
                 open = { f.inputStream() }
             }
             val type = resolver.getType(item.file.uri) ?: "application/octet-stream"
-            // Replacing: GitHub refuses a second file with the same name, so remove the old one first.
-            item.existingSha?.toLongOrNull()?.let { gh.deleteAsset(t.owner, t.repo, it) }
-            gh.uploadAsset(t.uploadUrl, item.file.name, StreamingRawBody(open, length, type, progress))
+            val oldId = item.existingSha?.toLongOrNull()
+            if (oldId == null) {
+                gh.uploadAsset(t.uploadUrl, item.file.name, StreamingRawBody(open, length, type, progress))
+            } else {
+                // Replacing: GitHub refuses two files with the same name. Upload under a temporary
+                // name first, so the old file is only removed once the new one is safely on GitHub.
+                val temp = "${item.file.name}.uploading"
+                val uploaded = gh.uploadAsset(t.uploadUrl, temp, StreamingRawBody(open, length, type, progress))
+                gh.deleteAsset(t.owner, t.repo, oldId, ignoreMissing = true)
+                gh.renameAsset(t.owner, t.repo, uploaded.id, item.file.name)
+            }
         } finally {
             temp?.delete()
         }

@@ -277,7 +277,7 @@ fun ReleaseScreen(owner: String, name: String, id: Long, onBack: () -> Unit, onE
             confirmButton = {
                 TextButton(onClick = {
                     confirm = null
-                    act({ gh.updateRelease(owner, name, id, rel.tag, rel.target, rel.title, rel.body.orEmpty(), draft = false, prerelease = rel.prerelease) }) { reload++ }
+                    act({ gh.updateRelease(owner, name, id, rel.tag, rel.target, rel.name.orEmpty(), rel.body.orEmpty(), draft = false, prerelease = rel.prerelease) }) { reload++ }
                 }) { Text("Publish") }
             },
             dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } },

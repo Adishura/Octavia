@@ -116,6 +116,7 @@ class MainActivity : ComponentActivity() {
                                 // Called from a network thread: switch to the main thread.
                                 main.post {
                                     if (token == current) {
+                                        GitHub.clearCache()
                                         store.token = null; token = null; expired = true
                                     }
                                 }
@@ -127,7 +128,7 @@ class MainActivity : ComponentActivity() {
                                     token = current,
                                     shared = shared.value,
                                     clearShared = { shared.value = emptyList() },
-                                ) { store.token = null; token = null }
+                                ) { GitHub.clearCache(); store.token = null; token = null }
                                 OfflinePill(gh, Modifier.align(Alignment.BottomCenter))
                             }
                         }
