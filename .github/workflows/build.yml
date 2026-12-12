@@ -1,10 +1,11 @@
 name: Build
 
+# Uses no third-party actions (this repo only allows its own), just shell commands.
+
 on:
   push:
     branches: [main]
     tags: ["RC-*"]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,15 +14,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - uses: gradle/actions/setup-gradle@v5
+      - name: Get the code
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
 
       - name: Restore signing key
         env:
@@ -36,7 +37,7 @@ jobs:
           # Pasted secrets often pick up spaces or line breaks: strip them.
           printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/release.jks" \
             || { echo "::error::KEYSTORE_BASE64 is not valid base64. Paste it again as one line."; exit 1; }
-          keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null \
+          "$JAVA_HOME_17_X64/bin/keytool" -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null \
             || { echo "::error::Keystore, KEYSTORE_PASSWORD or KEY_ALIAS is wrong. Check the three secrets."; exit 1; }
           echo "Signing key OK"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
@@ -47,8 +48,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
           chmod +x gradlew
-          ./gradlew testDebugUnitTest lintRelease assembleRelease
+          ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease
 
       - name: Prepare APK
         run: |
@@ -57,20 +59,27 @@ jobs:
           cd out
           sha256sum Octavia.apk > SHA256SUMS.txt
           sha1sum Octavia.apk > SHA1SUMS.txt
+          cat SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v5
-        with:
-          name: Octavia
-          path: out/*
+      # Every build: refresh a private draft release named "Latest build" with the APK.
+      - name: Update "Latest build" draft
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        run: |
+          gh release delete latest-build --yes -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh release create latest-build out/* -R "$GITHUB_REPOSITORY" --draft \
+            --target "$GITHUB_SHA" --title "Latest build" \
+            --notes "Built from ${GITHUB_SHA::7}. Private draft, replaced on every push."
 
-      - name: Publish release
+      # RC-* tag: attach the APK and checksums to that release (created if missing).
+      - name: Publish release files
         if: startsWith(github.ref, 'refs/tags/RC-')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            out/Octavia.apk
-            out/SHA256SUMS.txt
-            out/SHA1SUMS.txt
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --title "$TAG"
+          fi
 
       - name: Remove signing key
         if: always()
