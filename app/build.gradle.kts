@@ -18,12 +18,15 @@ android {
     }
 
     signingConfigs {
-        // Shared signing key kept in the repo so every CI build can update the last one.
-        create("shared") {
-            storeFile = file("octavia-shared.jks")
-            storePassword = "octavia"
-            keyAlias = "octavia"
-            keyPassword = "octavia"
+        // Release key comes from GitHub Actions secrets, never from the repository.
+        val ks = System.getenv("KEYSTORE_FILE")
+        if (ks != null && file(ks).exists()) {
+            create("release") {
+                storeFile = file(ks)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
         }
     }
 
@@ -33,10 +36,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("shared")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("shared")
+            // No secrets (forks, local builds): sign with the debug key so the APK still installs.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

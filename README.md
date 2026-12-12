@@ -77,7 +77,7 @@ It was built from scratch in Kotlin with stability first: it keeps working offli
 
 **Works on:** Android 8 or newer. On Android 12 and newer the app takes its colours from your wallpaper. Themed icons need Android 13 and a launcher that supports them.
 
-**Updating:** each new release installs over the last one and keeps you signed in. Coming from a build before RC VI? Uninstall it once first: RC VI is signed with a new key.
+**Updating:** each new release installs over the last one and keeps you signed in. Coming from a build before RC VII? Uninstall it once first: RC VII is signed with a new key.
 
 <details>
 <summary><b>Uploading files</b></summary>
