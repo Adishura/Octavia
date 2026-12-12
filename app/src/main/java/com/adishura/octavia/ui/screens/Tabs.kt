@@ -53,6 +53,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.adishura.octavia.R
+import com.adishura.octavia.data.MAX_QUERY
 import com.adishura.octavia.data.Repo
 import com.adishura.octavia.ui.components.AutoLoad
 import com.adishura.octavia.ui.components.Avatar
@@ -248,7 +249,7 @@ fun SearchTab(onRepo: (Repo) -> Unit, onUser: (String) -> Unit) {
         Column(Modifier.fillMaxSize()) {
             OutlinedTextField(
                 value = text,
-                onValueChange = { text = it.take(256) },
+                onValueChange = { text = it.take(MAX_QUERY) },
                 placeholder = { Text(if (mode == 0) "Search repositories" else "Search people") },
                 leadingIcon = { Icon(Icons.Filled.Search, null) },
                 trailingIcon = {
